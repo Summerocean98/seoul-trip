@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<title>首尔 4 天 3 晚 · 旅行手册</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --card:#fffdf8; --ink:#22201d; --ink2:#6b665e;
+    --line:#e2dbd0; --line2:#c6bcae; --accent:#b3543b; --chip:#efe9df;
+    --river:#a9c7d6; --river2:#7fa8bd; --shadow:0 2px 10px rgba(60,45,30,.07);
+  }
+  [data-theme="night"]{
+    --bg:#14161a; --card:#1c1f25; --ink:#eceae4; --ink2:#9b998f;
+    --line:#2b2f36; --line2:#3d434c; --accent:#e08a63; --chip:#262a31;
+    --river:#25404d; --river2:#3e6072; --shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding:0 14px 48px;max-width:760px;margin:0 auto;
+    transition:background .4s ease,color .4s ease;
+  }
+  h1{font-size:23px;margin:0;letter-spacing:.5px}
+  h2{font-size:16px;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+  .top{padding:22px 0 6px;position:sticky;top:0;background:linear-gradient(var(--bg) 76%,transparent);z-index:9}
+  .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .sub{margin:6px 0 0;color:var(--ink2);font-size:13px}
+  .tag{display:inline-block;background:var(--chip);color:var(--accent);border-radius:6px;padding:1px 7px;font-size:11px;margin-left:4px}
+  .ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:12px;cursor:pointer}
+  .clock{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:var(--ink2)}
+  .clock b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 16px 15px}
+  .now{margin-top:14px;position:relative;overflow:hidden}
+  .now::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--accent);opacity:.07}
+  .now-label{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:600}
+  .now-title{font-size:19px;font-weight:600;margin:8px 0 4px;line-height:1.35}
+  .now-meta{font-size:12.5px;color:var(--ink2)}
+  .cd{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .cd div{flex:1;min-width:62px;background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}
+  .cd b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2;font-weight:600}
+  .cd span{font-size:10.5px;color:var(--ink2)}
+  .now-foot{margin-top:11px;font-size:12px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+  .chip{font-size:11.5px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 10px;display:flex;align-items:center;gap:6px;color:var(--ink2)}
+  .chip i{width:8px;height:8px;border-radius:50%;display:block}
+  .mapwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);overflow:hidden}
+  svg{display:block;width:100%;height:auto;touch-action:manipulation}
+  .maplabel{font-size:10.5px;fill:var(--ink2);font-family:inherit}
+  .poi{cursor:pointer}
+  .hint{font-size:11.5px;color:var(--ink2);margin:8px 2px 0}
+  .orders{display:grid;gap:10px}
+  .order{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+  .order .k{font-size:12px;color:var(--accent);font-weight:600;padding-top:2px}
+  .order .v b{display:block;font-size:14px;margin-bottom:3px}
+  .order .v span{display:block;font-size:12px;color:var(--ink2)}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+  .day-h{display:flex;align-items:center;gap:10px;padding:14px 15px;cursor:pointer}
+  .day-h .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--c)}
+  .day-h .txt{flex:1;min-width:0}
+  .day-h b{font-size:14.5px;display:block}
+  .day-h i{font-style:normal;font-size:12px;color:var(--ink2)}
+  .day-h .arrow{color:var(--ink2);font-size:12px;transition:transform .25s}
+  .day.open .arrow{transform:rotate(180deg)}
+  .day-map{display:none;padding:0 12px 12px}
+  .day.open .day-map{display:block}
+  .day-map .mapbox{background:var(--bg);border:1px dashed var(--line2);border-radius:12px;padding:6px}
+  .navrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .navrow a{flex:1;min-width:132px;text-align:center;text-decoration:none;font-size:12.5px;padding:9px 6px;border-radius:10px;background:var(--accent);color:#fff;font-weight:500}
+  .navrow a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .tl{list-style:none;margin:2px 0 0;padding:0 15px 15px}
+  .tl li{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .tl .t{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+  .tl .t em{display:block;font-style:normal;font-size:10px;color:var(--ink2);font-weight:400}
+  .tl .c b{font-size:14px;font-weight:600;display:block;line-height:1.4}
+  .tl .c a{color:var(--ink2);font-size:12px;text-decoration:none;border-bottom:1px dotted var(--line2)}
+  .tl .c p{margin:3px 0 0;font-size:12px;color:var(--ink2)}
+  .badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:6px;background:var(--chip);color:var(--accent);margin-top:5px;margin-right:5px}
+  .badge.warn{color:#c07a1e}
+  [data-theme="night"] .badge.warn{color:#e7b25f}
+  ol.plain{margin:0;padding-left:20px}
+  ol.plain li{padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  ol.plain li:last-child{border-bottom:0}
+  ol.plain li small{display:block;color:var(--ink2);font-size:11.5px}
+  .tips{margin:0;padding:0;list-style:none}
+  .tips li{display:grid;grid-template-columns:18px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .tips li:last-child{border-bottom:0}
+  .tips li s{color:var(--accent);text-decoration:none;font-weight:600}
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink2);line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <div>
+      <h1>首尔 · 4 天 3 晚</h1>
+      <p class="sub">2 人 · <span id="range">2027.01.02 – 01.05</span><span class="tag">日期待确认</span></p>
+    </div>
+    <button class="ghost" id="themeBtn">自动</button>
+  </div>
+  <div class="clock">
+    <span>首尔 <b id="seoulClock">--:--</b></span>
+    <span>上海 <b id="bjClock">--:--</b></span>
+    <span id="tzNote">首尔比上海快 1 小时</span>
+  </div>
+</header>
+
+<!-- ===== 此刻关注 ===== -->
+<section class="card now">
+  <div class="now-label">此刻关注</div>
+  <div class="now-title" id="nowTitle">—</div>
+  <div class="now-meta" id="nowMeta">—</div>
+  <div class="cd">
+    <div><b id="cdD">0</b><span>天</span></div>
+    <div><b id="cdH">0</b><span>时</span></div>
+    <div><b id="cdM">0</b><span>分</span></div>
+    <div><b id="cdS">0</b><span>秒</span></div>
+  </div>
+  <div class="now-foot" id="nowFoot">—</div>
+</section>
+
+<!-- ===== 行程总览地图 ===== -->
+<h2>行程总览地图</h2>
+<div class="legend" id="legend"></div>
+<div class="mapwrap"><svg id="mapMain" viewBox="0 0 800 560" role="img" aria-label="首尔行程示意图"></svg></div>
+<p class="hint">点任意地点可直接在 Google 地图里查看；曲线只表示先后和大致方位，不是真实比例。</p>
+
+<!-- ===== 已确认订单 ===== -->
+<h2>已确认的机票 / 酒店 / 门票</h2>
+<div class="orders">
+  <div class="order"><div class="k">机票</div><div class="v"><b>尚未出票</b><span>航班号、起降时间待定；出票后我会把信息填进这里，并据此重排整份行程。</span></div></div>
+  <div class="order"><div class="k">住宿</div><div class="v"><b>尚未预订</b><span>暂按「明洞 / 东大门一带」安排动线，等地址和入住时间确认后替换。</span></div></div>
+  <div class="order"><div class="k">门票</div><div class="v"><b>暂无需预约项</b><span>如加入昌德宫后苑、N首尔塔观景台，需提前在线预约，会在此标注。</span></div></div>
+</div>
+
+<!-- ===== 逐日行程 ===== -->
+<h2>逐日行程</h2>
+<div id="days"></div>
+
+<!-- ===== 待办清单 ===== -->
+<h2>待办清单</h2>
+<div class="card">
+  <ol class="plain" id="todo"></ol>
+</div>
+<p class="hint">清单是静态文字，不做勾选框（多人看到的状态会不一致）。办完哪项告诉我，我改页面、你 push 上去就更新。</p>
+
+<!-- ===== 实用贴士 ===== -->
+<h2>实用贴士</h2>
+<div class="card">
+  <ul class="tips" id="tips"></ul>
+</div>
+
+<footer>
+  首尔 UTC+9 · 全页时间同时标注 KST 与北京时间<br>
+  公开页面不写入确认号、证件号、房间号 · 最后更新 2026.12.14
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+/* ==========================================================
+   数据区：以后要改行程，改这里就行
+   ========================================================== */
+const TZ = 'Asia/Seoul';
+
+const POI = {
+  icn:    {n:'仁川机场',      q:'Incheon International Airport', x:72,  y:432, dy:0},
+  hongdae:{n:'弘大',          q:'Hongdae, Seoul',                x:140, y:236, dy:0},
+  myeong: {n:'明洞',          q:'Myeongdong, Seoul',             x:410, y:300, dy:0},
+  ddp:    {n:'东大门 DDP',    q:'Dongdaemun Design Plaza',       x:525, y:292, dy:0},
+  gb:     {n:'景福宫',        q:'Gyeongbokgung Palace',          x:362, y:158, dy:0},
+  buk:    {n:'北村韩屋村',    q:'Bukchon Hanok Village',         x:436, y:142, dy:0},
+  seongsu:{n:'圣水洞',        q:'Seongsu-dong, Seoul',           x:652, y:308, dy:0},
+  gangnam:{n:'江南',          q:'Gangnam, Seoul',                x:602, y:456, dy:14},
+  fab:    {n:'东大门面料市场',q:'Dongdaemun Fabric Market',      x:548, y:246, dy:0},
+  namd:   {n:'南大门市场',    q:'Namdaemun Market, Seoul',       x:392, y:334, dy:22},
+  itaewon:{n:'梨泰院',        q:'Itaewon, Seoul',                x:462, y:368, dy:22},
+  hotel:  {n:'住（待定）',    q:'Myeongdong, Seoul',             x:448, y:266, dy:0}
+};
+
+const DAYS = [
+  {
+    d:1, date:'1/2', week:'周六', color:'#d9694f',
+    label:'抵达 · 弘大 · 明洞 · 东大门',
+    stay:'住：明洞 / 东大门（待定）',
+    route:['icn','hongdae','myeong','ddp'],
+    items:[
+      {t:'2027-01-02T09:00:00+09:00', title:'上海浦东 → 仁川（航班待定）', place:'上海浦东国际机场', q:'Shanghai Pudong International Airport', note:'尚未出票，签证出签后再锁；时间是占位值。', badge:'待定'},
+      {t:'2027-01-02T12:10:00+09:00', title:'仁川落地、入境、取行李', place:'仁川国际机场', q:'Incheon International Airport', note:'AREX 机场铁路约 45 分钟到首尔站，T-money 卡可现场买。'},
+      {t:'2027-01-02T14:00:00+09:00', title:'酒店寄存行李', place:'明洞 / 东大门（待定）', q:'Myeongdong, Seoul', note:'一般 15:00 后才能入住，先寄存再出门。'},
+      {t:'2027-01-02T15:30:00+09:00', title:'弘大 · 街头与独立店', place:'弘大', q:'Hongdae, Seoul', note:'看配色、叠穿、扎染与图案，适合拍照记录。'},
+      {t:'2027-01-02T18:00:00+09:00', title:'明洞 · 晚餐 + 药妆', place:'明洞', q:'Myeongdong, Seoul'},
+      {t:'2027-01-02T20:00:00+09:00', title:'东大门 DDP · 夜景与设计展', place:'东大门设计广场', q:'Dongdaemun Design Plaza', note:'建筑本身与灯光夜景，内部展览当天看现场海报。'}
+    ]
+  },
+  {
+    d:2, date:'1/3', week:'周日', color:'#2f8f7d',
+    label:'景福宫 · 北村 · 圣水洞 · 江南',
+    stay:'住：明洞 / 东大门（待定）',
+    route:['gb','buk','seongsu','gangnam'],
+    items:[
+      {t:'2027-01-03T09:30:00+09:00', title:'景福宫 + 守门将换岗', place:'景福宫', q:'Gyeongbokgung Palace', note:'周二休；换岗仪式约 10:00 / 14:00 各一场，穿韩服免门票。', badge:'现场购票'},
+      {t:'2027-01-03T12:00:00+09:00', title:'三清洞 · 午餐', place:'三清洞', q:'Samcheong-dong, Seoul'},
+      {t:'2027-01-03T13:30:00+09:00', title:'北村韩屋村', place:'北村韩屋村', q:'Bukchon Hanok Village', note:'居民区，观览时段约 10:00–17:00，部分巷弄周日关闭，去前确认。', badge:'限时观览'},
+      {t:'2027-01-03T15:00:00+09:00', title:'圣水洞 · 咖啡与品牌店', place:'圣水洞', q:'Seongsu-dong, Seoul', note:'买手店、快闪店集中，适合看陈列和面料。'},
+      {t:'2027-01-03T18:30:00+09:00', title:'江南 · 晚餐 + 百货', place:'江南', q:'Gangnam, Seoul', note:'现代 / 新世界百货户外运动专柜可看版型和吊牌。'}
+    ]
+  },
+  {
+    d:3, date:'1/4', week:'周一', color:'#c08a2e',
+    label:'面料市场（核心）· 南大门 · 梨泰院',
+    stay:'住：明洞 / 东大门（待定）',
+    route:['fab','namd','itaewon','ddp'],
+    items:[
+      {t:'2027-01-04T08:00:00+09:00', title:'东大门面料市场（整天重点）', place:'东大门面料市场', q:'Dongdaemun Fabric Market', note:'周日休，务必放工作日；上午档口最全。带色卡本、卷尺、小样袋。', badge:'重点'},
+      {t:'2027-01-04T12:00:00+09:00', title:'市场附近午餐', place:'东大门', q:'Dongdaemun, Seoul', note:'市场楼内食堂便宜快，别跑远。'},
+      {t:'2027-01-04T13:30:00+09:00', title:'南大门市场 · 辅料', place:'南大门市场', q:'Namdaemun Market, Seoul', note:'拉链、织带、松紧、小配件色样。'},
+      {t:'2027-01-04T16:00:00+09:00', title:'梨泰院 · 买手店 / 户外选品', place:'梨泰院', q:'Itaewon, Seoul'},
+      {t:'2027-01-04T19:00:00+09:00', title:'东大门 · 夜间成衣批发', place:'东大门', q:'Dongdaemun, Seoul', note:'批发塔楼晚间营业，看成衣结构与版型。'}
+    ]
+  },
+  {
+    d:4, date:'1/5', week:'周二', color:'#5b7fb5',
+    label:'明洞补货 · 返程',
+    stay:'—',
+    route:['myeong','icn'],
+    items:[
+      {t:'2027-01-05T09:30:00+09:00', title:'明洞 · 伴手礼 / 办退税', place:'明洞', q:'Myeongdong, Seoul', note:'满额退税，留好小票和护照。'},
+      {t:'2027-01-05T11:30:00+09:00', title:'退房 + 前往机场', place:'仁川国际机场', q:'Incheon International Airport', note:'国际航班建议提前 2.5–3 小时到，AREX 约 45–60 分钟。'},
+      {t:'2027-01-05T16:00:00+09:00', title:'仁川 → 浦东（航班待定）', place:'仁川国际机场', q:'Incheon International Airport', note:'占位时间，出票后改。', badge:'待定'}
+    ]
+  }
+];
+
+const TODO = [
+  ['签证出签后再锁机票和酒店', '当前都没定，页面上所有航班时间都是占位值'],
+  ['出票后把航班号、起降时间发我', '我会按真实落地时间重排 Day1 和最后一天'],
+  ['酒店确认后给地址、入住/退房时间、电话', '动线按酒店位置再微调'],
+  ['决定是否加昌德宫后苑', '需实名预约、周一休，只能放 Day2'],
+  ['eSIM / 漫游、T-money 卡、少量韩元现金', '落地就能走'],
+  ['手机装 Naver Map 或 Kakao Map', '韩国 Google 地图步行和驾车导航不完整'],
+  ['把本页存成离线可看的版本', '地铁里没信号也能翻行程']
+];
+
+const TIPS = [
+  ['时差', '首尔 UTC+9，比上海快 1 小时。本页所有时间都同时标 KST（首尔）和北京时间。'],
+  ['天气', '1 月初首尔约 -8℃ ~ 2℃，羽绒 + 羊毛打底，鞋要防滑。'],
+  ['周一 / 周日', '东大门面料、辅料市场周日休，所以面料日放在周一；景福宫周二休、昌德宫周一休。'],
+  ['交通', '地铁刷 T-money，末班多在 24:00 前；夜间打车用 Kakao T，别在路边硬拦。'],
+  ['导航', '在韩国查地点用 Google 可以，但步行 / 驾车导航要用 Naver Map 或 Kakao Map 才准。'],
+  ['退税', '单店满额可退，机场自助机办理，护照随身带。'],
+  ['隐私', '这是公开网页，确认号、证件号、房间号一律不写进来。']
+];
+
+/* ==========================================================
+   渲染
+   ========================================================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function baseMap(){
+  let s = '';
+  s += '<g opacity=".45" fill="none" stroke="var(--line2)" stroke-width="1.6" stroke-linejoin="round">'
+     + '<path d="M250 80 l26 -30 l24 30"/><path d="M300 86 l20 -24 l20 24"/><path d="M196 94 l18 -20 l18 20"/></g>';
+  const river = 'M-12 424 C 110 396 190 436 300 418 C 400 402 470 376 560 388 C 640 398 720 428 812 404';
+  s += '<path d="' + river + '" fill="none" stroke="var(--river)" stroke-width="30" stroke-linecap="round" opacity=".55"/>';
+  s += '<path d="' + river + '" fill="none" stroke="var(--river2)" stroke-width="1.4" stroke-dasharray="10 8" opacity=".75"/>';
+  s += '<text x="64" y="464" class="maplabel" opacity=".7">汉 江</text>';
+  const blocks = [[296,188,126,70],[298,272,104,58],[470,178,92,58],[598,232,84,50],[480,404,124,80],[158,300,112,60],[54,342,82,50]];
+  blocks.forEach(function(b){
+    s += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="9" fill="none" stroke="var(--line2)" stroke-width="1.2" stroke-dasharray="4 5" opacity=".65"/>';
+  });
+  // 点
+  Object.keys(POI).forEach(function(id){
+    const p = POI[id], hotel = id === 'hotel';
+    s += '<g class="poi" data-id="' + id + '">'
+       + '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (hotel ? 9 : 6) + '" fill="var(--accent)" opacity=".14"/>'
+       + '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (hotel ? 5.5 : 4) + '" fill="' + (hotel ? 'var(--accent)' : 'var(--ink)') + '" stroke="var(--card)" stroke-width="2"/>'
+       + '<text x="' + p.x + '" y="' + (p.y - 11 + p.dy) + '" class="maplabel" text-anchor="middle">' + esc(p.n) + '</text>'
+       + '</g>';
+  });
+  return s;
+}
+
+function routePath(ids){
+  const pts = ids.map(id => POI[id]);
+  if(pts.length < 2) return '';
+  let d = 'M ' + pts[0].x + ' ' + pts[0].y;
+  for(let i = 1; i < pts.length; i++){
+    const a = pts[i-1], b = pts[i];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const cx = (a.x + b.x) / 2 - dy * 0.14, cy = (a.y + b.y) / 2 + dx * 0.14;
+    d += ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b.x + ' ' + b.y;
+  }
+  return d;
+}
+
+function routeSvg(day){
+  return '<path d="' + routePath(day.route) + '" fill="none" stroke="' + day.color + '" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 0" opacity=".9"/>';
+}
+
+function gmaps(q){
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+}
+function gmapsRoute(ids){
+  const qs = ids.map(id => encodeURIComponent(POI[id].q));
+  const origin = qs[0], dest = qs[qs.length - 1], mid = qs.slice(1, -1).join('|');
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + origin + '&destination=' + dest
+       + (mid ? '&waypoints=' + mid : '') + '&travelmode=transit';
+}
+
+function hm(iso, tz){
+  return new Intl.DateTimeFormat('zh-CN', {timeZone: tz, hour:'2-digit', minute:'2-digit', hour12:false}).format(new Date(iso));
+}
+
+/* 地图 */
+document.getElementById('defs').innerHTML = '<g id="bm">' + baseMap() + '</g>';
+document.getElementById('mapMain').innerHTML = '<use href="#bm"/>' + DAYS.map(routeSvg).join('');
+document.getElementById('legend').innerHTML = DAYS.map(function(d){
+  return '<span class="chip"><i style="background:' + d.color + '"></i>Day' + d.d + ' · ' + d.date + ' ' + d.week + '</span>';
+}).join('');
+document.getElementById('range').textContent = '2027.01.02 – 01.05';
+
+/* 逐日行程 */
+document.getElementById('days').innerHTML = DAYS.map(function(d){
+  const items = d.items.map(function(it){
+    const kst = hm(it.t, 'Asia/Seoul'), bj = hm(it.t, 'Asia/Shanghai');
+    return '<li>'
+      + '<span class="t">' + kst + '<em>KST / ' + bj + ' 北京</em></span>'
+      + '<div class="c"><b>' + esc(it.title) + '</b>'
+      + (it.place ? '<a href="' + gmaps(it.q || it.place) + '" target="_blank" rel="noopener">' + esc(it.place) + ' ↗</a>' : '')
+      + (it.note ? '<p>' + esc(it.note) + '</p>' : '')
+      + (it.badge ? '<span class="badge' + (it.badge === '待定' ? ' warn' : '') + '">' + esc(it.badge) + '</span>' : '')
+      + '</div></li>';
+  }).join('');
+  return '<article class="day" style="--c:' + d.color + '">'
+    + '<div class="day-h"><span class="dot"></span><div class="txt"><b>Day ' + d.d + ' · ' + d.date + ' ' + d.week + '</b><i>' + esc(d.label) + '</i></div>'
+    + '<span class="arrow">▾</span></div>'
+    + '<div class="day-map"><div class="mapbox"><svg viewBox="0 0 800 560"><use href="#bm"/>' + routeSvg(d) + '</svg></div>'
+    + '<div class="navrow"><a href="' + gmapsRoute(d.route) + '" target="_blank" rel="noopener">一键全天导航</a>'
+    + '<a class="alt" href="' + gmaps(POI[d.route[0]].q) + '" target="_blank" rel="noopener">从第一站开始</a></div>'
+    + '<p class="hint" style="margin-top:8px">' + esc(d.stay) + '</p></div>'
+    + '<ul class="tl">' + items + '</ul></article>';
+}).join('');
+
+document.querySelectorAll('.day-h').forEach(function(h){
+  h.addEventListener('click', function(){ h.parentElement.classList.toggle('open'); });
+});
+
+document.getElementById('todo').innerHTML = TODO.map(function(x){
+  return '<li>' + esc(x[0]) + '<small>' + esc(x[1]) + '</small></li>';
+}).join('');
+
+document.getElementById('tips').innerHTML = TIPS.map(function(x){
+  return '<li><s>' + esc(x[0]) + '</s><span>' + esc(x[1]) + '</span></li>';
+}).join('');
+
+/* 地图点点击 → Google 地图 */
+document.querySelectorAll('svg').forEach(function(sv){
+  sv.addEventListener('click', function(e){
+    const g = e.target.closest('.poi');
+    if(g){ window.open(gmaps(POI[g.dataset.id].q), '_blank', 'noopener'); }
+  });
+});
+
+/* ==========================================================
+   时间：首尔 / 上海 时钟 + 倒计时 + 昼夜配色
+   ========================================================== */
+const EVENTS = [];
+DAYS.forEach(function(d){ d.items.forEach(function(it){ EVENTS.push(Object.assign({day:d.d}, it)); }); });
+EVENTS.sort(function(a,b){ return new Date(a.t) - new Date(b.t); });
+
+function clockIn(tz){
+  return new Intl.DateTimeFormat('zh-CN', {timeZone: tz, hour:'2-digit', minute:'2-digit', hour12:false}).format(new Date());
+}
+function hourIn(tz){
+  return parseInt(new Intl.DateTimeFormat('en-GB', {timeZone: tz, hour:'2-digit', hour12:false}).format(new Date()), 10);
+}
+
+function tick(){
+  document.getElementById('seoulClock').textContent = clockIn('Asia/Seoul');
+  document.getElementById('bjClock').textContent = clockIn('Asia/Shanghai');
+
+  const now = Date.now();
+  let next = null;
+  for(let i = 0; i < EVENTS.length; i++){ if(new Date(EVENTS[i].t).getTime() > now){ next = EVENTS[i]; break; } }
+
+  if(!next){
+    document.getElementById('nowTitle').textContent = '行程已结束';
+    document.getElementById('nowMeta').textContent = '所有安排都过去了，页面留档查看。';
+    document.getElementById('cdD').textContent = '0';
+    document.getElementById('cdH').textContent = '0';
+    document.getElementById('cdM').textContent = '0';
+    document.getElementById('cdS').textContent = '0';
+    return;
+  }
+
+  const diff = new Date(next.t).getTime() - now;
+  const sec = Math.floor(diff / 1000);
+  document.getElementById('cdD').textContent = Math.floor(sec / 86400);
+  document.getElementById('cdH').textContent = String(Math.floor(sec % 86400 / 3600)).padStart(2, '0');
+  document.getElementById('cdM').textContent = String(Math.floor(sec % 3600 / 60)).padStart(2, '0');
+  document.getElementById('cdS').textContent = String(sec % 60).padStart(2, '0');
+
+  document.getElementById('nowTitle').textContent = next.title;
+  document.getElementById('nowMeta').textContent = 'Day ' + next.day + ' · ' + hm(next.t, 'Asia/Seoul') + ' KST（北京 ' + hm(next.t, 'Asia/Shanghai') + '）'
+    + (next.place ? ' · ' + next.place : '');
+  document.getElementById('nowFoot').textContent = next.note ? next.note : ('距离出发还有 ' + Math.floor(sec / 86400) + ' 天');
+}
+
+/* 昼夜自动配色 */
+let themeMode = 'auto'; // auto | day | night
+function applyTheme(){
+  let t = 'day';
+  if(themeMode === 'auto'){
+    const h = hourIn('Asia/Seoul');
+    t = (h >= 6 && h < 18) ? 'day' : 'night';
+  } else {
+    t = themeMode;
+  }
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'day' ? '#f7f4ee' : '#14161a');
+}
+document.getElementById('themeBtn').addEventListener('click', function(){
+  themeMode = themeMode === 'auto' ? 'day' : (themeMode === 'day' ? 'night' : 'auto');
+  this.textContent = themeMode === 'auto' ? '自动' : (themeMode === 'day' ? '日间' : '夜间');
+  applyTheme();
+});
+
+applyTheme();
+tick();
+setInterval(tick, 250);
+setInterval(applyTheme, 30000);
+</script>
+</body>
+</html>
